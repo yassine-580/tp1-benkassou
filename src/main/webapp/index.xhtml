@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>TP1 - Benkassou</title>
+    <h:outputStylesheet name="mycsslayout.css"/>
+</h:head>
+<h:body>
+    <h:form styleClass="page-form">
+        <div class="top-bar">
+            <div class="field-label required">Rôle de l'API :</div>
+            <h:selectOneMenu value="#{bb.role}" styleClass="api-role">
+                <f:selectItem itemValue="Role 1" itemLabel="Role 1"/>
+                <f:selectItem itemValue="Role 2" itemLabel="Role 2"/>
+                <f:selectItem itemValue="Role 3" itemLabel="Role 3"/>
+            </h:selectOneMenu>
+            <h:commandButton value="Nouveau chat" styleClass="new-chat"/>
+        </div>
+
+        <div class="content-grid">
+            <div class="left-panel">
+                <div class="action-row">
+                    <div class="field-title">Question :</div>
+                    <h:commandButton value="Copier question" styleClass="primary-action"/>
+                    <h:commandButton value="Effacer question" styleClass="primary-action"/>
+                </div>
+
+                <h:inputTextarea value="#{bb.question}" styleClass="text-box" />
+
+                <h:commandButton value="Envoyer la question" styleClass="secondary-action"/>
+
+                <div class="action-row response-row">
+                    <div class="field-title">Réponse :</div>
+                    <h:commandButton value="Copier réponse" styleClass="primary-action"/>
+                </div>
+
+                <h:inputTextarea value="#{bb.response}" styleClass="text-box response-box"/>
+            </div>
+
+            <div class="right-panel">
+                <div class="action-row conversation-row">
+                    <div class="field-title">Conversation :</div>
+                    <h:commandButton value="Copier conversation" styleClass="primary-action"/>
+                </div>
+
+                <h:inputTextarea value="#{bb.conversation}" styleClass="text-box conversation-box"/>
+            </div>
+        </div>
+    </h:form>
+</h:body>
+</html>
